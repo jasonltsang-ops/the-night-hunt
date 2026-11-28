@@ -140,8 +140,8 @@ Each appears once in the shared market and is discarded after its standard actio
 
 | Card | Day | Night |
 |---|---|---|
-| Careful Preparation | Trash another card from your hand. | Acquire one Hunter market card. |
-| Traveling Merchant | Acquire one Hunter market card. | Trash another card from your hand. |
+| Careful Preparation | Trash another card from your hand. | Acquire a Hunter Market Card. |
+| Traveling Merchant | Acquire a Hunter Market Card. | Trash another card from your hand. |
 
 ### Dracula Maturation cards
 
@@ -267,8 +267,9 @@ Equipment counters apply only while equipped. To remove the matching Ally, a con
 | Equipment | Persistent benefit | Ally removed |
 |---|---|---|
 | Hunting Rifle | +1 combat strength | Great Wolf |
-| Crucifix | Reduce the equipped Hunter’s ordinary/Tragic Accident damage by 1, minimum 0 (normally 0 Day / 1 Night); no combat damage reduction | Wraith |
-| Smelling Salts | +1 maximum HP; equipping also grants 1 current HP | Renfield |
+| Crucifix | Prevent 1 encounter damage once per day | Wraith |
+| Hunting Apparel | +1 Str; prevent 1 encounter damage once per day | — |
+| Smelling Salts | +1 maximum HP while equipped; heal 1 HP when equipped | Renfield |
 
 When Smelling Salts leaves play (replacement or sacrifice), return to the base maximum and cap current HP at that maximum; do not subtract an extra point from a wounded Hunter. Exhaustion removes all equipment and leaves the Hunter at 0 HP until recovery. The HP bonus is applied both when equipping from hand and when equipping immediately on acquisition.
 
@@ -278,7 +279,7 @@ Items use no equipment slots. On acquiring an Item, choose to use it immediately
 
 Wooden Stake and Holy Water are Equipment. In a showdown, trash either equipped card for +2 Strength in addition to your normal combat card selection. As a Day or Night standard action, trash an equipped Wooden Stake to remove Vampire Bride, or equipped Holy Water to remove any Ally at your location. Both combat and Ally-removal uses permanently trash the Equipment.
 
-Medical Kit is the currently classified consumable Item: heal its user for 2 HP, up to maximum health, then trash it. It has no combat bonus and cannot revive a Exhausted Hunter. It is not Equipment.
+Medical Kit is the currently classified consumable Item: heal its user to maximum HP, then trash it. It has no combat bonus and cannot revive an Exhausted Hunter. It is not Equipment.
 
 
 ### A Lucky Find
@@ -293,10 +294,10 @@ Each Hunter receives the following two signature cards. Implemented effects belo
 |---|---|---|
 | Lord Godalming | Family Fortune | Acquire two Hunter market cards by Day or one at Night, as described in section 5. |
 | Lord Godalming | Lucy's Revenge | Use in combat for +3 Strength, then discard. |
-| Jonathan Harker | Methodical Search | Implemented: privately examine the top two encounters at your city, resolve one and shuffle the other back with the remaining pile. With one card, resolve that card; an empty pile does nothing. |
+| Jonathan Harker | Methodical Search | Examine the top two encounters at your city, choose one to reveal and resolve, then shuffle the other back into the location deck. With one card, resolve it; an empty pile does nothing. |
 | Jonathan Harker | Urgent Dispatch | Move another conscious Hunter one connection without consuming their action. At Night, add a Brush with Darkness and shuffle the destination pile unless the city is consecrated. |
-| Van Helsing | Correspondence | Day or Night. Exchange one hand card each with another conscious Hunter anywhere on the map. You may immediately play the exact card you received if legal this phase, or keep it in hand and end your turn. Discard Correspondence after play. |
-| Van Helsing | Vampire Lore | Use in combat for +2 Strength. Or play by Day or Night to discard one random card from Dracula’s hand. Dracula must have a card in hand. Discard Vampire Lore after use. |
+| Van Helsing | Correspondence | Exchange one card from your hand with a conscious Hunter. Character-Specific starting cards cannot be exchanged. You may immediately play the card you received if legal. Discard Correspondence after play. |
+| Van Helsing | Vampire Lore | Combat effect removed. Day: Dracula reveals his hand; Van Helsing chooses one card for him to discard. Night: at the start of the next Day, Dracula draws 3 cards, then discards 1 of his choice. |
 | Dr. Seward | Medical Expertise | Implemented: heal yourself or another conscious Hunter at your city for 2 HP, capped at maximum. Cannot revive or skip recovery. |
 | Dr. Seward | Wax Cylinders | Day or Night. Choose a city occupied by any Hunter with a nonempty encounter pile. Reveal the top card and return it to the top or bottom without resolving it. |
 | Mina Harker | Hypnosis | Implemented: another conscious Hunter at Mina's city discards one random hand card; then learn whether Dracula is in Mina's city or any surrounding city, including diagonals. Requires an eligible other Hunter with a hand card; does not reveal the exact city. |
@@ -316,13 +317,13 @@ One copy of each listed card starts in the combined market pool. Placeholder car
 |---|---|---|
 | 1 | Wooden Stake | Equipment. Trash in combat for +2 Strength or spend a Day/Night action to trash it and remove Vampire Bride at your location. |
 | 2 | Holy Water | Equipment. Trash in combat for +2 Strength or spend a Day/Night action to trash it and remove any Ally at your location. |
-| 3 | Crucifix | Equipment: reduce encounter damage by 1; trash using an action to remove Wraith. |
+| 3 | Crucifix | Equipment: prevent 1 encounter damage once per day; trash using an action to remove Wraith. |
 | 4 | Hunting Rifle | Equipment: +1 combat; trash using an action to remove Great Wolf. |
 | 5 | Silver Dagger | Equipment, +2 Str in combat. |
-| 6 | Hunting Apparel | Equipment. +1 Str. Prevent 1 encounter damage. |
-| 7 | Medical Kit | Item: heal 2 and trash; immediate-use acquisition option. No combat bonus. |
+| 6 | Hunting Apparel | Equipment. +1 Str. Prevent 1 encounter damage once per day. |
+| 7 | Medical Kit | Item: heal yourself to max HP, then trash; immediate-use acquisition option. No combat bonus. |
 | 8 | Pistol | Equipment. +1 Strength in combat, or discard it after combat cards are chosen for +2 Strength in that showdown. |
-| 9 | Medical Kit (second copy) | Item: heal 2 and trash; immediate-use acquisition option. Replaces Medical Assistance. |
+| 9 | Medical Kit (second copy) | Item: heal yourself to max HP, then trash; immediate-use acquisition option. Replaces Medical Assistance. |
 | 10 | First Aid | Heal yourself and one other conscious Hunter at your city for 1 HP each. Heal only yourself if alone. |
 | 11 | First Aid | Heal yourself and one other conscious Hunter at your city for 1 HP each. Heal only yourself if alone. |
 | 12 | Fast Horse | Move up to 2 connections by Day or 1 by Night. Adds no encounter. |
@@ -335,17 +336,17 @@ One copy of each listed card starts in the combined market pool. Placeholder car
 | 19 | Careful Investigation | Privately review the top 2 cards at your city. Investigate one and put the other on the bottom. |
 | 20 | Local Rumors | Privately review up to 4 cards from the top of your city deck, then shuffle it. |
 | 21 | Local Rumors | Privately review up to 4 cards from the top of your city deck, then shuffle it. |
-| 22 | Coordinated Search | Investigate. If another Hunter is at your city, you may investigate again. |
+| 22 | Coordinated Search | Investigate.<br>If another Hunter is at your city, you may investigate again. |
 | 23 | Planned Ambush | Combat card. Cancel Dracula’s combat card, deal 2 damage to Dracula, and end the showdown before normal combat effects. |
 | 24 | Uncover Conspiracy | Reveal the top card at your city. Discard an encounter without taking damage. If you reveal Dracula, begin a showdown. |
 | 25 | Uncover Conspiracy | Reveal the top card at your city. Discard an encounter without taking damage. If you reveal Dracula, begin a showdown. |
 | 26 | Coordinated Strike | +1 Str, or +2 Str with another Hunter at your city. |
 | 27 | Vampire Slayer | +2 Str. |
 | 28 | Reckless Assault | +2 Str and lose 1 HP immediately when chosen. Exhaustion waits until combat concludes. |
-| 29 | Smelling Salts | Equipment: +1 maximum/current HP; trash using an action to remove Renfield. |
-| 30 | Quincy Morris | One-use Event: all conscious Hunters heal 2 HP and draw 1 card. |
-| 31 | Careful Preparation | Day: Trash another hand card. Night: Acquire one Hunter market card. |
-| 32 | Traveling Merchant | Day: Acquire one Hunter market card. Night: Trash another hand card. |
+| 29 | Smelling Salts | Equipment: +1 Max HP while equipped; heal +1 HP when equipped; trash using an action to remove Renfield. |
+| 30 | Quincy Morris | Every conscious Hunter heals 2 HP and may draw 1 card. Then trash. |
+| 31 | Careful Preparation | Day: Trash another card from your hand. Night: Acquire a Hunter Market Card. |
+| 32 | Traveling Merchant | Day: Acquire a Hunter Market Card. Night: Trash another card from your hand. |
 
 ### Dracula market: 16 cards
 
@@ -427,7 +428,7 @@ Participating Hunters choose their combat card (or no card) in this fixed order:
 
 One Quincy Morris is added to the Hunter market pool and one Immanuel Hildesheim to the Dracula market pool. These are additions, not starting-deck cards or replacements. Acquire into discard normally; no immediate-use acquisition option. Both can be played by Day or Night as a standard action and are permanently trashed after resolving. They are Events, not Equipment, Items or deployed Allies.
 
-- **Quincy Morris:** each conscious Hunter, anywhere on the map, heals 2 HP up to their current maximum and draws 1 card. It does not revive Exhausted or recovering Hunters and does not grant extra actions. Drawing recycles personal discards normally and may produce fewer cards if none remain. The event is removed before drawing, so it cannot draw itself.
+- **Quincy Morris:** each conscious Hunter, anywhere on the map, heals 2 HP up to their current maximum and may choose to draw 1 card. It does not revive Exhausted or recovering Hunters and does not grant extra actions. Drawing recycles personal discards normally and may produce no card if none remain. The event is removed before draw choices are resolved, so it cannot draw itself.
 - **Immanuel Hildesheim:** shuffle one Brush with Darkness into each open city. Trash the Event after play.
 
 Existing saves add missing new Events to the market reserve once, without altering the current face-up display, positions or hands. Saved initialization prevents trashed Events returning on later loads. Hildesheim's spelling follows Bram Stoker's novel; these event effects are game abstractions.

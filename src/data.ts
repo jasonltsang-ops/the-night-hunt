@@ -2,7 +2,7 @@ export const cities = ['London','Amsterdam','Prague','Marseille','Munich','Vienn
 
 export const hunters = ['Lord Godalming','Jonathan Harker','Van Helsing','Dr. Seward','Mina Harker'];
 
-export type Card = { id:string; name:string; side:'hunter'|'dracula'; timing:('day'|'night')[]; description:string; event?:{healAll?:number;drawAll?:number;darkness?:number;encountersPerCity?:number}; travel?:number; nightTravel?:number; trashOnPlay?:boolean; groupTravel?:boolean; healing?:number; healCompanion?:boolean; strength?:number; coordinatedStrength?:number; discardStrength?:number; trashStrength?:number; endsShowdownDamage?:number; selfDamage?:number; combatEffect?:'disarm'|'mesmerize'; equipment?:boolean; trashAfterCombat?:boolean; removesAnyAlly?:boolean; item?:boolean; removesAllyType?:string; removesAlly?:string; maxHP?:number; encounterReduction?:number; investigation?:'top'|'bottom'|'rumors'|'repeat'|'discard'; escape?:'mist'|'bats'; ally?:{type:string;strength:number;victoryDamage?:number} };
+export type Card = { id:string; name:string; side:'hunter'|'dracula'; timing:('day'|'night')[]; description:string; event?:{healAll?:number;drawAll?:number;darkness?:number;encountersPerCity?:number}; travel?:number; nightTravel?:number; trashOnPlay?:boolean; groupTravel?:boolean; healing?:number; healToFull?:boolean; healCompanion?:boolean; strength?:number; coordinatedStrength?:number; discardStrength?:number; trashStrength?:number; endsShowdownDamage?:number; selfDamage?:number; combatEffect?:'disarm'|'mesmerize'; equipment?:boolean; trashAfterCombat?:boolean; removesAnyAlly?:boolean; item?:boolean; removesAllyType?:string; removesAlly?:string; maxHP?:number; encounterReduction?:number; investigation?:'top'|'bottom'|'rumors'|'repeat'|'discard'; escape?:'mist'|'bats'; ally?:{type:string;strength:number;victoryDamage?:number} };
 
 const make = (id:string,name:string,side:Card['side'],description:string):Card => ({id,name,side,timing:['day','night'],description});
 
@@ -82,7 +82,7 @@ cards.combat.description='Choose: heal yourself for 1 hitpoint OR contribute +1 
 // Prototype combat values; conditional bonuses remain future work.
 [2,1,1,2,2,2,1,1,1,1].forEach((strength,i)=>{const card=cards['hm-'+i];if(card){card.strength=strength;card.equipment=true;card.description='+'+strength+' Str.';}});
 cards['hm-6'].encounterReduction=1;
-cards['hm-6'].description='+1 Str. Prevent 1 encounter damage.';
+cards['hm-6'].description='+1 Str.\n\nPrevent 1 encounter damage once per day.';
 cards['hm-17'].investigation='top';
 cards['hm-17'].description='Review the top 2 cards at your city. Investigate one and leave the other on top.';
 cards['hm-18'].investigation='bottom';
@@ -90,16 +90,16 @@ cards['hm-18'].description='Review the top 2 cards at your city. Investigate one
 cards['hm-19'].investigation='rumors';
 cards['hm-19'].description='Review the top 4 cards at your city, then shuffle the location deck.';
 cards['hm-20'].investigation='repeat';
-cards['hm-20'].description='Investigate. If another Hunter is at your city, you may investigate again.';
+cards['hm-20'].description='Investigate.\n\nIf another Hunter is at your city, you may investigate again.';
 cards['hm-22'].investigation='discard';
 cards['hm-22'].description='Reveal the top card at your city. Discard an encounter without taking damage. If you reveal Dracula, begin a showdown.';
 cards['hm-21'].endsShowdownDamage=2;
 cards['hm-21'].description='Combat: cancel Dracula’s combat card, deal 2 damage to Dracula, and immediately end the showdown.';
 cards['hm-9'].discardStrength=2;
 cards['hm-9'].description='+1 Str, or discard for +2 Str in this showdown.';
-for(const [id,strength] of [['combat',1],['signature-0-1',3],['signature-2-1',2],['hm-25',1],['hm-26',2]] as const){cards[id].strength=strength;if(id!=='combat')cards[id].description='Keep in hand: +'+strength+' strength in combat. Conditional effects remain deferred; signature values are provisional.';}
+for(const [id,strength] of [['combat',1],['signature-0-1',3],['hm-25',1],['hm-26',2]] as const){cards[id].strength=strength;if(id!=='combat')cards[id].description='Keep in hand: +'+strength+' strength in combat. Conditional effects remain deferred; signature values are provisional.';}
 cards.combat.description='Heal 1 HP as a standard action. OR Play in combat for +1 Strength. OR Discard to Trash another Card in your hand';
-cards['signature-2-1'].description='Use in combat for +2 Str. Or play on your turn to discard one random card from Dracula’s hand.';
+cards['signature-2-1'].description="Day: Dracula reveals his hand. Discard 1 card of your choice.\n\nNight: At the start of the next Day, Dracula draws 3 cards and discards 1 of his choice.";
 cards['signature-0-1'].description='Discard in Combat for +3 Str';
 cards['dm-0'].escape='mist';cards['dm-0'].description='Combat: If Dracula survives, he may escape as Mist. Secretly shuffle his identity into one open connected city. Shuffle 1 Brush with Darkness into the city he left and each other open connected city.\n\nDay: Discard this card to draw 1 card.\nNight: Move Dracula 1 connection.';
 cards['dm-1'].escape='bats';cards['dm-1'].description='Combat: If Dracula survives, place the Dracula card up to 2 connections away. Announce the destination.\n\nDay: Move Dracula 1 connection.\nNight: Discard this card to draw 1 card.';
@@ -108,12 +108,13 @@ cards['dm-1'].escape='bats';cards['dm-1'].description='Combat: If Dracula surviv
 for(const [id,type] of [['dm-4','Vampire'],['dm-5','Beast'],['dm-6','Supernatural']] as const){cards[id].ally={type,strength:2};cards[id].timing=['day','night'];cards[id].description='Play by Day or Night: deploy in any open city with a free Ally slot. Grants Dracula +2 strength in combat at that city and +2 Darkness while deployed. Removing it loses those Darkness points. One ally per city.';}
 
 cards['signature-0-0'].description='Day: Acquire up to 2 Hunter Cards from the market, one at a time. Night: Acquire 1 Hunter Card from the market.';
+cards['signature-1-0'].description='Examine the top two encounters at your city, choose one to reveal and resolve, shuffle the other back into the location deck.';
 
 cards['signature-4-0'].description='Choose another conscious Hunter at your city to discard one random card from their hand. Then learn whether Dracula is in your city or any surrounding city, including diagonals. His exact location stays hidden. Requires another Hunter with a card in hand.';
 
 cards['signature-3-0'].healing=2;cards['signature-3-0'].description='Heal yourself or another conscious Hunter at your city for 2 HP, up to full health. Cannot revive a Exhausted Hunter or skip recovery.';
 
-cards['signature-2-0'].description='Day or Night. Exchange one card from your hand with a conscious Hunter anywhere. Character-specific starting cards cannot be exchanged. You may immediately play the exact card you received if it is legal this phase.';
+cards['signature-2-0'].description='Exchange one card from your hand with a conscious Hunter. Character-Specific starting cards cannot be exchanged. You may immediately play the card you received if legal.';
 cards['signature-3-1'].description='Choose any city occupied by a Hunter. Reveal its top encounter, then return it to the top or bottom without resolving it.';
 cards['signature-4-1'].description='Move another conscious Hunter one connection closer to your city. This uses no action for that Hunter and adds no Night encounter.';
 
@@ -130,7 +131,7 @@ cards['hm-12'].healCompanion=true;
 cards['hm-12'].description='Heal yourself and one other conscious Hunter at your city for 1 HP each.';
 
 // Consumable Items use no equipment slots.
-cards['hm-7'].item=true;cards['hm-7'].equipment=false;delete cards['hm-7'].strength;cards['hm-7'].healing=2;cards['hm-7'].description='Heal yourself for 2 HP, then trash.';
+cards['hm-7'].item=true;cards['hm-7'].equipment=false;delete cards['hm-7'].strength;cards['hm-7'].healToFull=true;cards['hm-7'].description='Heal yourself to max HP, then trash.';
 
 cards['hm-25'].coordinatedStrength=2;
 cards['hm-25'].description='+1 Str, or +2 Str if another Hunter is participating at your city.';
@@ -155,9 +156,9 @@ cards['dm-6'].name='Wraith';
 cards['hm-3'].strength=1;
 cards['hm-3'].description='+1 Str.\n\nTrash to remove Great Wolf.';
 cards['hm-2'].strength=undefined;cards['hm-2'].encounterReduction=1;
-cards['hm-2'].description='Prevent 1 encounter damage.\n\nTrash to remove Wraith.';
+cards['hm-2'].description='Prevent 1 encounter damage once per day.\n\nTrash to remove Wraith.';
 cards['hm-salts'].equipment=true;cards['hm-salts'].maxHP=1;
-cards['hm-salts'].description='+1 max HP and heal 1 HP when equipped.\n\nTrash to remove Renfield.';
+cards['hm-salts'].description='+1 Max HP while equipped.\n\nHeal +1 HP when equipped.\n\nTrash to remove Renfield.';
 for(const id of hunterMarket){delete cards[id].removesAllyType;delete cards[id].removesAlly;}
 for(const [equipment,ally] of [['hm-0','dm-4'],['hm-3','dm-5'],['hm-2','dm-6'],['hm-salts','dm-renfield']])cards[equipment].removesAlly=ally;
 cards['dm-4'].ally={type:'Vampire',strength:0,victoryDamage:2};
@@ -176,7 +177,7 @@ cards['hm-1'].removesAnyAlly=true;
 
 export const combatOrder=['Lord Godalming','Jonathan Harker','Dr. Seward','Van Helsing','Mina Harker'] as const;
 
-cards['signature-1-0'].description='Privately examine the top two encounters at your city. Choose one to reveal and resolve; shuffle the other back into the remaining pile. With one encounter, resolve that one. An empty pile has no effect.';
+cards['signature-1-0'].description='Examine the top two encounters at your city, choose one to reveal and resolve, shuffle the other back into the location deck.';
 cards['signature-1-1'].description='Move another Hunter one connection. At Night, add a Brush with Darkness to the destination unless it is consecrated.';
 
 function addHunterCopies(copies:string[][]){
@@ -209,7 +210,7 @@ cards['dm-pride'].selfDamage=2;
 export const eventCards=['hm-texas','dm-hildesheim'] as const;
 hunterMarket.push(add('hm-texas','Quincy Morris','hunter'));
 cards['hm-texas'].event={healAll:2,drawAll:1};
-cards['hm-texas'].description='Event: every conscious Hunter heals 2 HP and draws 1 card. Play by Day or Night as your action, then trash permanently. Does not revive Exhausted Hunters.';
+cards['hm-texas'].description='Every conscious Hunter heals 2 HP and may draw 1 card. Then trash.';
 draculaMarket.push(add('dm-hildesheim','Immanuel Hildesheim','dracula'));
 cards['dm-hildesheim'].event={encountersPerCity:1};
 cards['dm-hildesheim'].description='Shuffle 1 Brush with Darkness into each open city, then trash.';
@@ -233,8 +234,8 @@ export const facilities = [
 ] as const;
 
 export const preparationCards = [
- add('hm-careful-preparation','Careful Preparation','hunter','Day: Permanently trash another card from your hand. Night: Acquire one Hunter market card.'),
- add('hm-traveling-merchant','Traveling Merchant','hunter','Day: Acquire one Hunter market card. Night: Permanently trash another card from your hand.'),
+ add('hm-careful-preparation','Careful Preparation','hunter','Day: Trash another card from your hand.\nNight: Acquire a Hunter Market Card.'),
+ add('hm-traveling-merchant','Traveling Merchant','hunter','Day: Acquire a Hunter Market Card.\nNight: Trash another card from your hand.'),
 ];
 hunterMarket.push(...preparationCards);
 for(const [id,ally] of [['hm-0','Vampire Bride'],['hm-1','any Ally']] as const){
