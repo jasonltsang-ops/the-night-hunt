@@ -7,7 +7,7 @@ export type MatchView={state:State;revision:number;side:Side;actingSide:Side|nul
 const normalActions=new Set([
  'chooseStart','facility','play','advance','travel','market','trade','sacrificeEquipment','swap','placeEncounter','placeAlly',
  'wraithMove','wraithReturn','methodicalSearch','urgentDispatch','visionCity','visionReturn','medicalExpertise',
- 'psychicConnection','assessmentDiscard','correspondenceTrade','resolveInvestigation',
+ 'psychicConnection','assessmentDiscard','correspondenceTrade','vampireLoreDiscard','quincyDraw','resolveInvestigation',
 ]);
 
 export function onlineTurn(s:State){
@@ -63,7 +63,7 @@ export function matchView(s:State,side:Side,revision:number):MatchView{
   const filler=player.side==='hunter'?'travel':'d-0';
   player.draw=player.draw.map(()=>filler);
   if(player.side!==side){
-   player.hand=player.hand.map(()=>filler);
+   if(!(player.side==='dracula'&&side==='hunter'&&s.pendingVampireLore==='day'))player.hand=player.hand.map(()=>filler);
    player.discard=player.discard.map(()=>filler);
    if(player.side==='dracula')player.city=-1;
    const choice=state.combat?.choices[player.id];

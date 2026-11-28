@@ -279,7 +279,7 @@ def add(key,group):
  card=cards[key]
  desc=safe(card['description'])
  combat=(('strength' in card and not card.get('equipment')) or card.get('escape') or card.get('combatEffect') or 'endsShowdownDamage' in card or card.get('trashStrength') or card.get('discardStrength'))
- printed.append(dict(name=card['name'],description=desc,side=card['side'],group=group,timing='Equipment' if card.get('equipment') else 'Dark Ally' if card.get('ally') else card['timing'],combat=combat,standard=not combat or card['side']=='dracula' or key in ['combat','signature-2-1'] or card.get('item'),art=card['name'],equipment=card.get('equipment'),item=card.get('item'),ally=card.get('ally'),quote='“Tell me what I am to do, and I shall not falter!”' if key=='signature-0-1' else None))
+ printed.append(dict(key=key,name=card['name'],description=desc,side=card['side'],group=group,timing='Equipment' if card.get('equipment') else 'Dark Ally' if card.get('ally') else card['timing'],combat=combat,standard=not combat or card['side']=='dracula' or key in ['combat','signature-2-1'] or card.get('item'),art=card['name'],equipment=card.get('equipment'),item=card.get('item'),ally=card.get('ally'),quote='"Tell me what I am to do, and I shall not falter!"' if key=='signature-0-1' else None))
 basic=['travel','travel','supply','supply','investigate','investigate','combat']
 for i,name in enumerate(data['hunters']):
  for key in basic+data['signatures'][i]:add(key,name+' starter')
@@ -382,8 +382,10 @@ for i,p in enumerate(printed):
     c.setFont('Symbols',11)
     for index,(mark,color) in enumerate(marks):
      c.setFillColor(HexColor(color))
-     c.drawCentredString(x+90+(index-(len(marks)-1)/2)*16,y+201-artheight,mark)
-   text_top=y+215-artheight-timing_space
+     symbol_lift=4 if p['key']=='signature-2-0' else 0
+     c.drawCentredString(x+90+(index-(len(marks)-1)/2)*16,y+201-artheight+symbol_lift,mark)
+   text_drop={'signature-0-0':5,'travel':3,'supply':3}.get(p['key'],0)
+   text_top=y+215-artheight-timing_space-text_drop
    assert text_top-bodyheight>=y+30-0.01,(p['name'],bodyheight)
    for paragraph,height in zip(paragraphs,heights):
     paragraph.drawOn(c,x+13,text_top-height)
@@ -395,7 +397,8 @@ for i,p in enumerate(printed):
     assert text_top+phase_gap>=y+30+quote_height
     quote.drawOn(c,x+13,y+30)
    rule(x+10,y+23,x+170,y+23,color)
-   text(x+10,y+12,p['group'],7.2,'Helvetica-Bold',color)
+   group_color=GREEN if p['group'].endswith(' starter') and p['side']=='hunter' else color
+   text(x+10,y+12,p['group'],7.2,'Helvetica-Bold',group_color)
   placements.append(dict(name=p['name'],page=len(page_names)+1,x=x,y=y,width=180,height=252,art=p['art']))
  if slot==8 or i==len(printed)-1:
   for j in range(4):
