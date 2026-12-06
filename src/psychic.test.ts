@@ -1,11 +1,59 @@
-import {describe,it,expect,vi,afterEach} from 'vitest';
-import {createGame,reduce,parseSave,psychicTargets,active} from './engine';
-function setup(city=0,dracula=8){const s=createGame([4,0,1,2],dracula);s.players.forEach(p=>{if(p.side==='hunter')p.city=city;});s.players[0].hand=['signature-4-0'];s.players[1].hand=['travel','supply','combat'];return s;}
-afterEach(()=>vi.restoreAllMocks());
+import {describe,expect,it} from 'vitest';
+import {active,createGame,hypnosisChoices,parseSave,psychicTargets,reduce} from './engine';
+import {applyOnlineAction,matchView} from './multiplayer';
+
+function setup(mina=0,dracula=8){
+ const s=createGame([4,0,1,2],dracula);
+ s.players[0].city=s.players[1].city=mina;
+ s.players[2].city=s.players[3].city=(mina+1)%9;
+ s.players[0].hand=['travel','signature-4-0','supply'];
+ s.players[1].hand=[];
+ return s;
+}
+
 describe('Hypnosis',()=>{
- it.each([[0,0,true],[0,1,true],[0,3,true],[0,4,true],[0,2,false],[0,8,false],[2,3,false],[4,8,true],[8,4,true]] as const)('from %i senses Dracula at %i without disclosing his city', (city,dracula,near)=>{let s=setup(city,dracula);s=reduce(s,{type:'play',index:0});expect(s.pendingPsychic).toBe('h0');expect(s.players[0].discard).toContain('signature-4-0');expect(parseSave(JSON.stringify(s))).toEqual(s);expect(()=>reduce(s,{type:'advance'})).toThrow('Hypnosis');s=reduce(s,{type:'psychicConnection',player:'h1'});expect(s.players[1].hand).toHaveLength(2);expect(s.players[1].discard).toHaveLength(1);expect(s.pendingPsychic).toBe(null);expect(s.log.at(-1)).toContain(near?'presence is near':'presence is distant');expect(s.log.at(-1)).not.toMatch(/London|Amsterdam|Prague|Madrid|Munich|Vienna|Marseille|Rome|Athens/);expect(parseSave(JSON.stringify(s))).toEqual(s);expect(active(reduce(s,{type:'advance'})).id).toBe('h1');});
- it('randomly discards from the chosen Hunter and leaves other Hunters untouched',()=>{let s=setup();s=reduce(s,{type:'play',index:0});const before=structuredClone(s);vi.spyOn(Math,'random').mockReturnValue(0.5);s=reduce(s,{type:'psychicConnection',player:'h1'});expect(s.players[1].hand).toEqual(['travel','combat']);expect(s.players[1].discard).toContain('supply');expect(s.players[2]).toEqual(before.players[2]);expect(before.players[1].hand).toHaveLength(3);expect(s.log.at(-1)).not.toContain('Visit the Market');});
- it('requires another conscious Hunter with a hand at the same city and permits passing if unusable',()=>{const s=setup();s.players.slice(1,4).forEach(p=>p.city=8);expect(psychicTargets(s,'h0')).toEqual([]);expect(()=>reduce(s,{type:'play',index:0})).toThrow('requires another');expect(s.players[0].hand).toEqual(['signature-4-0']);expect(()=>reduce(s,{type:'advance'})).not.toThrow();s.players[1].city=0;s.players[1].hand=[];expect(psychicTargets(s,'h0')).toEqual([]);s.players[1].hand=['travel'];s.players[1].recovery='waiting';expect(psychicTargets(s,'h0')).toEqual([]);});
- it('rejects Mina, Dracula, remote Hunters and repeated resolution',()=>{let s=setup();s.players[2].city=8;s=reduce(s,{type:'play',index:0});for(const player of ['h0','h2','dracula'])expect(()=>reduce(s,{type:'psychicConnection',player})).toThrow('Choose another');s=reduce(s,{type:'psychicConnection',player:'h1'});expect(()=>reduce(s,{type:'psychicConnection',player:'h1'})).toThrow();});
- it('works at Night and adds safe defaults to existing saves',()=>{let s=setup();s.phase='night';s.turn=1;s=reduce(s,{type:'play',index:0});s=reduce(s,{type:'psychicConnection',player:'h1'});expect(s.played).toBe(true);const old=structuredClone(s) as any;delete old.pendingPsychic;expect(parseSave(JSON.stringify(old)).pendingPsychic).toBe(null);});
+ it.each([[0,[0]],[1,[0,1]],[2,[1]],[3,[0,2]],[4,[0,1,2,3]],[5,[1,3]],[6,[2]],[7,[2,3]],[8,[3]]] as const)('reveals a truthful Day quadrant for city %i', (city,choices)=>{
+  const initial=setup(0,city);
+  const s=reduce(initial,{type:'play',index:1});
+  expect(s.players[0].hand).toEqual([]);
+  expect(s.players[0].discard.slice(-3)).toEqual(['signature-4-0','travel','supply']);
+  expect(s.players[1]).toEqual(initial.players[1]);
+  expect(parseSave(JSON.stringify(s))).toEqual(s);
+  expect(hypnosisChoices(s)).toEqual(choices);
+  expect(()=>reduce(s,{type:'advance'})).toThrow('Hypnosis');
+  const result=reduce(s,{type:'hypnosisReveal',quadrant:choices.at(-1)!});
+  expect(result.log.at(-1)).toMatch(/Hypnosis: Dracula is in the \w+ quadrant \(.*Munich.*\)/);
+  expect(result.pendingPsychic).toBe(null);
+  expect(active(reduce(result,{type:'advance'})).id).toBe('h1');
+ });
+ it.each([0,1,4,8])('at Night only checks the exact city (%i)', city=>{
+  const initial=setup(0,city);initial.phase='night';initial.turn=1;
+  const s=reduce(initial,{type:'play',index:1});
+  expect(s.players[0].hand).toEqual(['travel','supply']);
+  expect(s.players[1]).toEqual(initial.players[1]);
+  expect(s.log.at(-1)).toBe(city===0?'Hypnosis: Dracula is in Mina’s city.':'Hypnosis: Dracula is not in Mina’s city.');
+  expect(s.pendingPsychic).toBe(null);
+ });
+ it('requires a conscious Hunter at the same city, even when their hand is empty',()=>{
+  const s=setup();expect(psychicTargets(s,'h0').map(p=>p.id)).toEqual(['h1']);
+  s.players[1].recovery='waiting';
+  for(const phase of ['day','night'] as const){s.phase=phase;s.turn=phase==='day'?0:1;expect(()=>reduce(s,{type:'play',index:1})).toThrow('requires another');}
+ });
+ it('routes the Day choice to Dracula online without exposing his city',()=>{
+  const s=applyOnlineAction(setup(),'hunter',{type:'play',index:1});
+  expect(matchView(s,'hunter',2).actingSide).toBe('dracula');
+  expect(hypnosisChoices(matchView(s,'hunter',2).state)).toEqual([]);
+  expect(hypnosisChoices(matchView(s,'dracula',2).state)).toEqual([3]);
+  expect(()=>applyOnlineAction(s,'hunter',{type:'hypnosisReveal',quadrant:3})).toThrow();
+  expect(()=>applyOnlineAction(s,'dracula',{type:'hypnosisReveal',quadrant:0})).toThrow('contains');
+  const resolved=applyOnlineAction(s,'dracula',{type:'hypnosisReveal',quadrant:3});
+  const view=matchView(resolved,'hunter',3);
+  expect(view.actingSide).toBe('hunter');expect(view.state.players[4].city).toBe(-1);
+  expect(view.state.log.at(-1)).toContain('Southeast quadrant');
+ });
+ it('refunds a legacy in-progress Hypnosis after loading a save',()=>{
+  const s=setup();s.players[0].discard.push(...s.players[0].hand.splice(1,1));s.pendingPsychic='h0';s.played=true;
+  const upgraded=parseSave(JSON.stringify(s));expect(upgraded.pendingPsychic).toBe(null);
+  expect(upgraded.played).toBe(false);expect(upgraded.players[0].hand).toContain('signature-4-0');
+ });
 });

@@ -1,5 +1,12 @@
 export const cities = ['London','Amsterdam','Prague','Marseille','Munich','Vienna','Madrid','Rome','Athens'] as const;
 
+export const hypnosisQuadrants = [
+ {name:'Northwest', cities:[0,1,3,4]},
+ {name:'Northeast', cities:[1,2,4,5]},
+ {name:'Southwest', cities:[3,4,6,7]},
+ {name:'Southeast', cities:[4,5,7,8]},
+] as const;
+
 export const hunters = ['Lord Godalming','Jonathan Harker','Van Helsing','Dr. Seward','Mina Harker'];
 
 export type Card = { id:string; name:string; side:'hunter'|'dracula'; timing:('day'|'night')[]; description:string; event?:{healAll?:number;drawAll?:number;darkness?:number;encountersPerCity?:number}; travel?:number; nightTravel?:number; trashOnPlay?:boolean; groupTravel?:boolean; healing?:number; healToFull?:boolean; healCompanion?:boolean; strength?:number; coordinatedStrength?:number; discardStrength?:number; trashStrength?:number; endsShowdownDamage?:number; selfDamage?:number; combatEffect?:'disarm'|'mesmerize'; equipment?:boolean; trashAfterCombat?:boolean; removesAnyAlly?:boolean; item?:boolean; removesAllyType?:string; removesAlly?:string; maxHP?:number; encounterReduction?:number; investigation?:'top'|'bottom'|'rumors'|'repeat'|'discard'; escape?:'mist'|'bats'; ally?:{type:string;strength:number;victoryDamage?:number} };
@@ -110,7 +117,7 @@ for(const [id,type] of [['dm-4','Vampire'],['dm-5','Beast'],['dm-6','Supernatura
 cards['signature-0-0'].description='Day: Acquire up to 2 Hunter Cards from the market, one at a time. Night: Acquire 1 Hunter Card from the market.';
 cards['signature-1-0'].description='Examine the top two encounters at your city, choose one to reveal and resolve, shuffle the other back into the location deck.';
 
-cards['signature-4-0'].description='Choose another conscious Hunter at your city to discard one random card from their hand. Then learn whether Dracula is in your city or any surrounding city, including diagonals. His exact location stays hidden. Requires another Hunter with a card in hand.';
+cards['signature-4-0'].description='Requires another conscious Hunter in your city.\nDay: Discard the rest of your hand. Dracula names a quadrant containing his city.\nNight: Dracula reveals whether he is in your city.';
 
 cards['signature-3-0'].healing=2;cards['signature-3-0'].description='Heal yourself or another conscious Hunter at your city for 2 HP, up to full health. Cannot revive a Exhausted Hunter or skip recovery.';
 

@@ -59,6 +59,7 @@ top = section(top, 'Set up the table',
     'Shuffle the 32 Hunter and 16 Dracula market cards together and deal ten face up.',
     '<b>Lay out the cities in three rows.</b> London, Amsterdam, Prague / Marseille, Munich, Vienna / Madrid, Rome, Athens. '
     'A connected city is one step up, down, left, or right. If your current city also qualifies, the card says your city or a connected city.',
+    '<b>Hypnosis:</b> Both modes require another conscious Hunter with Mina. By Day, Mina discards her remaining hand and Dracula names a 2×2 quadrant containing his city. Munich is in all four quadrants; Dracula chooses any truthful one. At Night, reveal only whether Dracula is in Mina’s city.',
     '<b>Build each pile</b> from its city card. Place Hunters in selected order. Add one Brush with Darkness for every Hunter after the first in a city. '
     'Dracula secretly chooses his city last and replaces one Brush there with his identity. Shuffle the piles independently using matching opaque sleeves. '
     'Tuck each city card under its pile so its facility remains visible.')

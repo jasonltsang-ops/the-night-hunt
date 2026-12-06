@@ -41,7 +41,7 @@ These values are provisional and primarily defined in `src/data.ts`.
 
 A city is either **open** or **consecrated**. An **open city** is any city that has not been consecrated.
 
-A connected city is one step directly above, below, left, or right on the map. When the current city is eligible too, the wording is **your city or a connected city**. Hypnosis includes the current city, connected locations, and neighboring diagonal locations.
+A connected city is one step directly above, below, left, or right on the map. When the current city is eligible too, the wording is **your city or a connected city**. For Day Hypnosis, a quadrant is one of the four overlapping 2×2 blocks. Northwest: London, Amsterdam, Marseille, Munich. Northeast: Amsterdam, Prague, Munich, Vienna. Southwest: Marseille, Munich, Madrid, Rome. Southeast: Munich, Vienna, Rome, Athens. Munich is in all four; Dracula chooses any truthful quadrant and reveals only that quadrant.
 
 Each selected Hunter chooses their starting city first, in selected-player order. Each Hunter after the first in a city adds one Brush with Darkness to its starting pile. This applies only during initial placement. Zero or one Hunter gives 4 encounters, two give 5, three give 6, and four give 7. After all four positions are chosen and visible, Dracula chooses his hidden starting city last. Dracula may choose any city, including one occupied by Hunters. This does not itself trigger combat. All city encounter piles are finalized and shuffled after Dracula chooses, then the first Hunter's Day turn begins. Setup choices do not consume actions. Starting-location setup is saved so it can be resumed; ongoing saves keep their existing positions.
 
@@ -300,7 +300,7 @@ Each Hunter receives the following two signature cards. Implemented effects belo
 | Van Helsing | Vampire Lore | Combat effect removed. Day: Dracula reveals his hand; Van Helsing chooses one card for him to discard. Night: at the start of the next Day, Dracula draws 3 cards, then discards 1 of his choice. |
 | Dr. Seward | Medical Expertise | Implemented: heal yourself or another conscious Hunter at your city for 2 HP, capped at maximum. Cannot revive or skip recovery. |
 | Dr. Seward | Wax Cylinders | Day or Night. Choose a city occupied by any Hunter with a nonempty encounter pile. Reveal the top card and return it to the top or bottom without resolving it. |
-| Mina Harker | Hypnosis | Implemented: another conscious Hunter at Mina's city discards one random hand card; then learn whether Dracula is in Mina's city or any surrounding city, including diagonals. Requires an eligible other Hunter with a hand card; does not reveal the exact city. |
+| Mina Harker | Hypnosis | Requires another conscious Hunter in Mina’s city for either phase. Day: Mina discards her remaining hand, then Dracula names one quadrant containing his city. Night: Dracula reveals only whether he is in Mina’s city; Mina keeps her remaining hand. |
 | Mina Harker | Rally the Hunters | Day or Night. Move another conscious Hunter one orthogonal connection closer to Mina’s city. This uses no action for the moved Hunter and adds no Night encounter. |
 
 A conscious Hunter who passes without using their standard action may permanently trash one non-basic card from their hand before ending the turn. Passing without trashing is also allowed.

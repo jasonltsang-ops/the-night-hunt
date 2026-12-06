@@ -7,11 +7,12 @@ export type MatchView={state:State;revision:number;side:Side;actingSide:Side|nul
 const normalActions=new Set([
  'chooseStart','facility','play','advance','travel','market','trade','sacrificeEquipment','swap','placeEncounter','placeAlly',
  'wraithMove','wraithReturn','methodicalSearch','urgentDispatch','visionCity','visionReturn','medicalExpertise',
- 'psychicConnection','assessmentDiscard','correspondenceTrade','vampireLoreDiscard','quincyDraw','resolveInvestigation',
+ 'hypnosisReveal','assessmentDiscard','correspondenceTrade','vampireLoreDiscard','quincyDraw','resolveInvestigation',
 ]);
 
 export function onlineTurn(s:State){
  if(s.winner)return {actingSide:null,reactionWindow:false};
+ if(s.pendingPsychic==='quadrant')return {actingSide:'dracula' as const,reactionWindow:false};
  if(!s.combat)return {actingSide:active(s).side,reactionWindow:false};
  const chooser=nextCombatPlayer(s);
  if(chooser)return {actingSide:chooser.side,reactionWindow:false};
@@ -22,6 +23,7 @@ export function onlineTurn(s:State){
 export function applyOnlineAction(s:State,side:Side,action:OnlineAction){
  const turn=onlineTurn(s);
  if(!action||typeof action.type!=='string'||('debug' in action&&action.debug)||turn.actingSide!==side)throw Error('This action is unavailable for your side.');
+ if(s.pendingPsychic==='quadrant'&&action.type!=='hypnosisReveal')throw Error('Reveal a quadrant to finish Hypnosis.');
  if(!s.combat){
   if(action.type==='market'&&!['acquire','deny','refresh'].includes(action.mode))throw Error('Choose a valid market action.');
   if(!normalActions.has(action.type))throw Error('This action is unavailable in online play.');
@@ -46,7 +48,7 @@ export function applyOnlineAction(s:State,side:Side,action:OnlineAction){
 function publicEntry(entry:string,side:Side){
  if(entry.startsWith('Debug:'))return null;
  if(side==='hunter')return entry;
- if(entry.startsWith('Hypnosis:')||entry.startsWith('Psychic Connection:'))return 'Mina resolved Hypnosis.';
+ if(entry.startsWith('Psychic Connection:'))return 'Mina resolved Hypnosis.';
  if(entry.includes('discarded a hand card and traded'))return 'Two Hunters traded cards.';
  return entry;
 }

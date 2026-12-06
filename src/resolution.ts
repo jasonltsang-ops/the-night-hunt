@@ -16,6 +16,6 @@ export function resolutionView(s:State,debug=false){
  else if(s.pendingSupply||s.pendingInfluence||s.pendingFortune){status='Choice needed';next=s.pendingFortune?`Acquire ${s.pendingFortune} more Hunter market card(s).`:s.pendingInfluence?darkInfluenceText[cardPhase(s)]:visitTheMarketText[s.phase];}
  else if(s.pendingTravel){status='Choice needed';next='Choose a valid destination on the map.';}
  else if(s.pendingEncounter||s.pendingAlly||s.pendingSwap||s.pendingWraith){status='Choice needed';next=s.pendingSwap?'Dracula resolves the hidden card swap.':s.pendingWraith?'Dracula resolves Wraith’s ability.':s.pendingAlly?'Dracula chooses a city for the ally.':'Dracula chooses a city for the encounter.';}
- else if(s.pendingVision||s.pendingMedical||s.pendingPsychic){status='Choice needed';next=s.pendingVision?s.pendingVision.shadow?'Resolve the private Shadow Passage peek.':s.pendingVision.wax?'Choose a Hunter’s city or return the revealed card.':'Resolve Shared Vision in the private character controls.':s.pendingMedical?'Choose a Hunter to heal.':'Choose another Hunter to contribute a card to Hypnosis.';}
+ else if(s.pendingVision||s.pendingMedical||s.pendingPsychic){status='Choice needed';next=s.pendingVision?s.pendingVision.shadow?'Resolve the private Shadow Passage peek.':s.pendingVision.wax?'Choose a Hunter’s city or return the revealed card.':'Resolve Shared Vision in the private character controls.':s.pendingMedical?'Choose a Hunter to heal.':'Dracula must name one quadrant containing his city.';}
  return {entries,status,next};
 }
